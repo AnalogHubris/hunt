@@ -75,7 +75,7 @@ function TrustTool({ vehicle, price, text }: { vehicle?: Vehicle; price?: number
 }
 
 function ValueTool({ vehicle, price }: { vehicle?: Vehicle; price?: number }) {
-  if (!vehicle) return <p>Add a year, make, and model to see the depreciation sketch. Hunt will still not pretend it is a Kelley Blue Book value.</p>;
+  if (!vehicle) return <p>Add a year, make, and model to see the depreciation sketch. DealDesk will still not pretend it is a Kelley Blue Book value.</p>;
   const estimate = estimatePrivateParty({ ...vehicle, asOfYear: new Date().getFullYear() });
   const verdict = priceVerdict(price, estimate);
   if (!estimate.supported) return <p>{estimate.notes[0]}</p>;
@@ -85,7 +85,7 @@ function ValueTool({ vehicle, price }: { vehicle?: Vehicle; price?: number }) {
       <div className="range"><span>{usd(estimate.low)}</span><strong>{usd(estimate.mid)}</strong><span>{usd(estimate.high)}</span></div>
       <p className={"verdict verdict-" + (verdict.tone === "suspicious" ? "walk" : "caution")}>{verdict.text}</p>
       {estimate.notes.map((note) => <p key={note} className="meta">{note}</p>)}
-      <p><a href={kbbLink(vehicle)} target="_blank" rel="noopener noreferrer">Open Kelley Blue Book for this vehicle</a>. Hunt does not read a price back from KBB.</p>
+      <p><a href={kbbLink(vehicle)} target="_blank" rel="noopener noreferrer">Open Kelley Blue Book for this vehicle</a>. DealDesk does not read a price back from KBB.</p>
     </div>
   );
 }

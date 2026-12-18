@@ -10,9 +10,9 @@ export interface StageDef {
 export const STAGES: readonly StageDef[] = [
   { id: "brainstorm", label: "Brainstorm", buy: "Write the want, the budget, and the radius", sell: "Write the listing and set a private floor" },
   { id: "shortlist", label: "Shortlist", buy: "Keep the best, pass the rest", sell: "Share the page and collect interest" },
-  { id: "screened", label: "Screened", buy: "Read the flags before you travel", sell: "Hunt sorts lowballs and scam patterns" },
+  { id: "screened", label: "Screened", buy: "Read the flags before you travel", sell: "DealDesk sorts lowballs and scam patterns" },
   { id: "negotiate", label: "Meetup", buy: "Inspect, then decide up to your ceiling", sell: "Show it, then decide down to your floor" },
-  { id: "approval", label: "Your call", buy: "You approve the buy. Hunt does not.", sell: "You approve the sale. Hunt does not." },
+  { id: "approval", label: "Your call", buy: "You approve the buy. DealDesk does not.", sell: "You approve the sale. DealDesk does not." },
   { id: "close", label: "Close", buy: "Title, bill of sale, pay, register", sell: "Title, bill of sale, get paid, keep the plates" },
 ] as const;
 

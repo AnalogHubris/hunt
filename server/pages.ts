@@ -12,18 +12,18 @@ function sections(list: LegalSection[]): string {
 
 function frame(title: string, description: string, inner: string): RenderedPage {
   return page({
-    title: title + " · Hunt",
+    title: title + " · DealDesk",
     description,
-    body: "<header>" + brandLink() + "<nav class=\"meta\"><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/format\">listing.json</a></nav></header><main>" + inner + "</main><footer>Hunt stores your private ceiling and floor in your account only.</footer>",
+    body: "<header>" + brandLink() + "<nav class=\"meta\"><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/format\">listing.json</a></nav></header><main>" + inner + "</main><footer>DealDesk stores your private ceiling and floor in your account only.</footer>",
   });
 }
 
 export function renderPrivacy(): RenderedPage {
-  return frame("Privacy", "What Hunt stores, what stays on your desk, and what a published listing shows.", "<h1>Privacy</h1>" + sections(PRIVACY));
+  return frame("Privacy", "What DealDesk stores, what stays on your desk, and what a published listing shows.", "<h1>Privacy</h1>" + sections(PRIVACY));
 }
 
 export function renderTerms(): RenderedPage {
-  return frame("Terms", "Hunt is a desk for your own hunts and listings. It is not a dealer, and it does not make the deal.", "<h1>Terms</h1>" + sections(TERMS));
+  return frame("Terms", "DealDesk is a buy and sell classifieds desk for your own hunts and listings. It is not a dealer, and it does not make the deal.", "<h1>Terms</h1>" + sections(TERMS));
 }
 
 export function renderFormat(): RenderedPage {
@@ -54,5 +54,5 @@ export function renderFormat(): RenderedPage {
 }
 
 export function renderMissing(): RenderedPage {
-  return frame("Not public", "This link is not a public listing.", "<h1>This link is not a public listing</h1><p>It may be unpublished, or the address may be wrong. Unpublished listings stay on the owner's desk.</p><p><a href=\"/\">Hunt home</a></p>");
+  return frame("Not public", "This link is not a public listing.", "<h1>This link is not a public listing</h1><p>It may be unpublished, or the address may be wrong. Unpublished listings stay on the owner's desk.</p><p><a href=\"/\">DealDesk home</a></p>");
 }

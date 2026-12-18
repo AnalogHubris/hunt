@@ -29,7 +29,7 @@ function card(partial: Partial<FeedCard> & Pick<FeedCard, "id" | "title">): Feed
     price: 11400,
     location: "Sample City",
     source: "Sample (fictional)",
-    sourceDetail: "Fictional sample. Hunt did not fetch this from any website.",
+    sourceDetail: "Fictional sample. DealDesk did not fetch this from any website.",
     summary: "A made-up car.",
     photos: [1, 2].map((n) => ({ src: placeholderPhoto(partial.title, n, n), alt: partial.title + " " + n, placeholder: true })),
     stage: "brainstorm",
@@ -83,8 +83,8 @@ describe("recovery", () => {
       throw new Error("render failed");
     }
     render(<ErrorBoundary><Boom /></ErrorBoundary>);
-    expect(screen.getByRole("heading", { name: "Hunt hit a snag" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Reload Hunt" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "DealDesk hit a snag" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reload DealDesk" })).toBeInTheDocument();
   });
 });
 

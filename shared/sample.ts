@@ -1,10 +1,10 @@
 import { placeholderPhoto } from "./placeholder.js";
 import type { FeedCard, Hunt, Vehicle } from "./types.js";
 
-/** Check-digit-valid, year code J (2018 or 1988). A sample, not a vehicle Hunt researched. */
+/** Check-digit-valid, year code J (2018 or 1988). A sample, not a vehicle DealDesk researched. */
 export const SAMPLE_VIN = "2HGFC2F72JH500001";
 
-const DETAIL = "Fictional sample. Hunt did not fetch this from any website, and it is not a real seller.";
+const DETAIL = "Fictional sample. DealDesk did not fetch this from any website, and it is not a real seller.";
 
 function vehicle(partial: Partial<Vehicle> & Pick<Vehicle, "year" | "make" | "model">): Vehicle {
   return { titleStatus: "unknown", ...partial };

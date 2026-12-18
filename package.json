@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Hunt — a buy/sell classifieds desk with private accounts and portable listing.json files",
+  "description": "DealDesk — a buy and sell classifieds and deal-hunting desk with private accounts and portable listing.json files",
   "engines": {
     "node": ">=22"
   },

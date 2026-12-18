@@ -229,7 +229,7 @@ export function DeskScreen({ me, initial, refresh }: { me: PublicUser; initial: 
     <div className={"shell nav-" + nav}>
       <a className="skip" href="#content">Skip to content</a>
       <nav className="chrome" aria-label="Primary">
-        <a className="brand brand-rail" href="/" onClick={(event) => { event.preventDefault(); go("/"); }}><Mark /><span className="brand-name">Hunt</span></a>
+        <a className="brand brand-rail" href="/" onClick={(event) => { event.preventDefault(); go("/"); }}><Mark /><span className="brand-name">DealDesk</span></a>
         <NavButtons nav={nav} onNav={goNav} />
         <div className="chrome-foot">
           <ThemeToggle />
@@ -241,7 +241,7 @@ export function DeskScreen({ me, initial, refresh }: { me: PublicUser; initial: 
       <div className="stage">
       <header className="topbar">
         <div className="top-row">
-          <a className="brand" href="/" onClick={(event) => { event.preventDefault(); go("/"); }}><Mark /><span className="brand-name">Hunt</span></a>
+          <a className="brand" href="/" onClick={(event) => { event.preventDefault(); go("/"); }}><Mark /><span className="brand-name">DealDesk</span></a>
           <div className="top-actions">
             <button type="button" className="btn btn-signal" onClick={openCreate}>{side === "buy" ? "New hunt" : "New listing"}</button>
             <button type="button" className="btn" onClick={() => { setFormError(""); setDialog("account"); }}>Account</button>
@@ -331,7 +331,7 @@ export function DeskScreen({ me, initial, refresh }: { me: PublicUser; initial: 
                   </div>
                   {!card && (
                     <div className="empty">
-                      <p>{side === "buy" ? "Nothing in this pile." : "No messages yet. Share the page when you want inquiries to land here. Hunt will not reply for you."}</p>
+                      <p>{side === "buy" ? "Nothing in this pile." : "No messages yet. Share the page when you want inquiries to land here. DealDesk will not reply for you."}</p>
                       {side === "buy" && <button type="button" className="btn btn-signal" onClick={() => setDialog("paste")}>Paste a candidate</button>}
                       {filter !== "all" && dealCards(deal).length > 0 && <button type="button" className="btn" onClick={() => setFilter("all")}>Show all</button>}
                     </div>
@@ -551,7 +551,7 @@ function PasteForm({ onSubmit, busy, error }: { onSubmit: (body: unknown) => voi
   const vehicle = year || make || model || vin ? { year: Number(year), make, model, vin: vin || undefined, miles: miles ? Number(miles) : undefined, titleStatus } : undefined;
   return (
     <form onSubmit={(event) => { event.preventDefault(); onSubmit({ title, price: price ? Number(price) : undefined, location, source, sourceUrl, summary, vehicle }); }}>
-      <p className="meta">Hunt will not open this link or scrape the site. The card will say you pasted it.</p>
+      <p className="meta">DealDesk will not open this link or scrape the site. The card will say you pasted it.</p>
       <label className="field"><span>Title</span><input required value={title} onChange={(event) => setTitle(event.target.value)} /></label>
       <label className="field"><span>Price</span><input inputMode="numeric" value={price} onChange={(event) => setPrice(event.target.value)} /></label>
       <label className="field"><span>Where you saw it</span><input required value={source} onChange={(event) => setSource(event.target.value)} placeholder="Craigslist, a friend, a sign" /></label>

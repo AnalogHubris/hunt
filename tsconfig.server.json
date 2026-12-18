@@ -18,5 +18,5 @@
     "rootDir": ".",
     "types": ["node"]
   },
-  "include": ["server", "shared"]
+  "include": ["server", "server.ts", "shared"]
 }

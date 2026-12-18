@@ -13,3 +13,9 @@ export function listenConfig(env: NodeJS.ProcessEnv = process.env): ListenConfig
   if (!/^[A-Za-z0-9_.:%-]+$/.test(host)) throw new Error("HOST is not a bind address");
   return { port, host };
 }
+
+/** `0.0.0.0` is IPv4-only. Omitting the host lets Node accept IPv4 and IPv6. */
+export function listenTarget(config: ListenConfig): { port: number; host?: string } {
+  if (config.host === "0.0.0.0" || config.host === "::") return { port: config.port };
+  return { port: config.port, host: config.host };
+}

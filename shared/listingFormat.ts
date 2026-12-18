@@ -30,7 +30,7 @@ export interface OpenListing {
 }
 
 export const POLICY = [
-  "Hunt answers from the facts on this listing. It does not invent details.",
+  "DealDesk answers from the facts on this listing. It does not invent details.",
   "Price and meetup are agreed by the person who owns the listing, never by the software.",
   "No shipping, deposits, overpayment, or third-party pickup.",
   "Phone number and street address are not on this page.",
@@ -87,7 +87,7 @@ export function cardToOpenListing(c: FeedCard, baseUrl: string): OpenListing {
     item: item(c.vehicle),
     photos: photos(c.photos, baseUrl),
     channels: [{ platform: c.source, url: c.sourceUrl, status: "observed" }],
-    agent: { contact: baseUrl + "/api/agent/inquiry", policy: POLICY, acceptsOffersVia: "n/a (a candidate you are considering, not a Hunt listing)" },
+    agent: { contact: baseUrl + "/api/agent/inquiry", policy: POLICY, acceptsOffersVia: "n/a (a candidate you are considering, not a DealDesk listing)" },
     updatedAt: c.postedAt ?? new Date(0).toISOString(),
   };
 }

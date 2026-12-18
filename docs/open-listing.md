@@ -12,7 +12,7 @@ The signed-in owner can also download the same public shape from `/api/deals/:id
 
 `format` is `open-listing/v1`. The object has an id, a kind (`for-sale` or `wanted`), a title, a description, highlights, includes, photos, channels that have been marked posted, an agent block, and `updatedAt`. Price, when present, is whole US dollars and marked negotiable. Vehicle facts live under `item`.
 
-The agent block says that Hunt answers from the facts on the listing, that a person agrees the price and the meetup, and that the page does not offer shipping, deposits, or a phone number.
+The agent block says that DealDesk answers from the facts on the listing, that a person agrees the price and the meetup, and that the page does not offer shipping, deposits, or a phone number.
 
 Photos are either an `https` URL you supplied or a `data:image/svg+xml` placeholder. The share page will not render any other image URL. Open Graph uses an `https` photo only.
 

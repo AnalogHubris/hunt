@@ -53,7 +53,7 @@ export function estimatePrivateParty(v: ValueInput): ValueEstimate {
   if (!base) {
     return {
       supported: false, low: 0, mid: 0, high: 0, mode: "model", method: "No model anchor",
-      notes: ["Hunt has no depreciation anchor for this make and model. Use local comps. This is not a Kelley Blue Book value."],
+      notes: ["DealDesk has no depreciation anchor for this make and model. Use local comps. This is not a Kelley Blue Book value."],
     };
   }
   const age = Math.max(0, v.asOfYear - v.year);
@@ -73,12 +73,12 @@ export function estimatePrivateParty(v: ValueInput): ValueEstimate {
   const mid = round50(value);
   return {
     supported: true, low: round50(mid * 0.9), mid, high: round50(mid * 1.1), mode: "model",
-    method: "Hunt depreciation sketch (age, miles, condition, title). Not Kelley Blue Book data.",
+    method: "DealDesk depreciation sketch (age, miles, condition, title). Not Kelley Blue Book data.",
     notes,
   };
 }
 
-/** Deep link to KBB's own pages. Hunt does not retrieve a KBB price. */
+/** Deep link to KBB's own pages. DealDesk does not retrieve a KBB price. */
 export function kbbLink(v: { year: number; make: string; model: string; miles?: number }, zip = "84101"): string {
   const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const q = new URLSearchParams({ intent: "buy-used", pricetype: "private-party", zipcode: zip, condition: "good" });

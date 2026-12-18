@@ -40,7 +40,7 @@ export function Auth({ mode }: { mode: "in" | "up" }) {
       <div className="auth">
         <main className="panel narrow" id="content">
           <h1>Save this recovery code</h1>
-          <p>It is the only way to reset your password. Hunt does not email it, and it will not be shown again.</p>
+          <p>It is the only way to reset your password. DealDesk does not email it, and it will not be shown again.</p>
           <p className="recovery" aria-label="Recovery code">{recoveryCode}</p>
           <button type="button" className="btn" onClick={() => void navigator.clipboard.writeText(recoveryCode)}>Copy code</button>
           <button type="button" className="btn btn-signal" onClick={() => go("/app")}>I saved it</button>
@@ -53,7 +53,7 @@ export function Auth({ mode }: { mode: "in" | "up" }) {
     <div className="auth">
       <a className="skip" href="#content">Skip to content</a>
       <header className="topbar">
-        <a className="brand" href="/" onClick={(event) => { event.preventDefault(); go("/"); }}><Mark /><span className="brand-name">Hunt</span></a>
+        <a className="brand" href="/" onClick={(event) => { event.preventDefault(); go("/"); }}><Mark /><span className="brand-name">DealDesk</span></a>
         <div className="top-actions">
           <ThemeToggle />
           <button type="button" className="btn" onClick={() => setFeedback(true)}>Feedback</button>

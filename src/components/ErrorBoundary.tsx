@@ -19,9 +19,9 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.failed) return this.props.children;
     return (
       <main className="boot-note">
-        <h1>Hunt hit a snag</h1>
+        <h1>DealDesk hit a snag</h1>
         <p>Your account is still there. Reload to get back to the desk.</p>
-        <button type="button" className="btn btn-signal" onClick={() => window.location.reload()}>Reload Hunt</button>
+        <button type="button" className="btn btn-signal" onClick={() => window.location.reload()}>Reload DealDesk</button>
       </main>
     );
   }

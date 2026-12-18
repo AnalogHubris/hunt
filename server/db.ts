@@ -251,7 +251,7 @@ export async function openDatabase(): Promise<Db> {
   const url = process.env.DATABASE_URL?.trim();
   if (url) return createPostgresDb(url);
   if (process.env.NODE_ENV === "production") {
-    console.warn("Hunt is using the embedded database because DATABASE_URL is not set. Accounts live in local files and disappear if that disk is ephemeral. Set DATABASE_URL to use Postgres.");
+    console.warn("DealDesk is using the embedded database because DATABASE_URL is not set. Accounts live in local files and disappear if that disk is ephemeral. Set DATABASE_URL to use Postgres.");
   }
   try {
     const { mkdirSync } = await import("node:fs");
@@ -261,6 +261,12 @@ export async function openDatabase(): Promise<Db> {
     return await createFileDb(dir);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";
-    throw new Error("DATABASE_URL is not set and the embedded database could not start. " + reason);
+    console.warn("DealDesk could not open a file database (" + reason + "). Using an in-memory database for this process.");
+    try {
+      return await createMemoryDb();
+    } catch (memoryError) {
+      const memoryReason = memoryError instanceof Error ? memoryError.message : "unknown error";
+      throw new Error("DATABASE_URL is not set and the embedded database could not start. " + reason + " " + memoryReason);
+    }
   }
 }
