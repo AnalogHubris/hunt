@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hunt
+      POSTGRES_PASSWORD: hunt
+      POSTGRES_DB: hunt
+    volumes:
+      - hunt-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hunt -d hunt"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://hunt:hunt@db:5432/hunt
+      DATABASE_SSL: disable
+      PUBLIC_BASE_URL: http://localhost:8080
+      HOST: 0.0.0.0
+      PORT: "8080"
+      TRUST_PROXY: "0"
+      HUNT_LIVE_NHTSA: "1"
+      NODE_ENV: production
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  hunt-pg:

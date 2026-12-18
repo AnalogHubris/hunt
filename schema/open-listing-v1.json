@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hunt.local/schema/open-listing-v1.json",
+  "title": "Open listing (open-listing/v1)",
+  "description": "A portable classifieds listing. Private negotiation bounds are not part of this format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "kind",
+    "title",
+    "description",
+    "highlights",
+    "includes",
+    "photos",
+    "channels",
+    "agent",
+    "updatedAt"
+  ],
+  "properties": {
+    "format": {
+      "const": "open-listing/v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "for-sale",
+        "wanted"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency",
+        "negotiable"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "const": "USD"
+        },
+        "negotiable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "condition": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "includes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "location": {
+      "type": "string"
+    },
+    "item": {
+      "type": "object"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "alt",
+          "placeholder"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "channels": {
+      "type": "array"
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contact",
+        "policy",
+        "acceptsOffersVia"
+      ],
+      "properties": {
+        "contact": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptsOffersVia": {
+          "type": "string"
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  }
+}

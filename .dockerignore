@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+data
+.git
+coverage
+*.log
+.env
+.env.*
+tests
+*.md
+!README.md
