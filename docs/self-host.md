@@ -1,6 +1,6 @@
-# Self-hosting Hunt
+# Self-hosting DealDesk
 
-Hunt is a Node 22 process. It serves the built web app, the API, the public listing pages, and the legal pages from one port.
+DealDesk is a Node 22 process. It serves the built web app, the API, the public listing pages, and the legal pages from one port.
 
 ## What you need
 
@@ -8,13 +8,13 @@ Hunt is a Node 22 process. It serves the built web app, the API, the public list
 - Postgres 16, or the embedded database for a single machine you control
 - A public HTTPS URL if other people will open share links
 
-`npm start` runs the production server. It binds `PORT` (default `5180`) on `HOST` (default `0.0.0.0`). When `DATABASE_URL` is set, Hunt uses that Postgres database. When it is unset, Hunt uses the embedded database in `data/pglite` (or `HUNT_PG_DIR`) and prints a warning in production, because an ephemeral disk will drop accounts. Sample hunts work in either mode. Grok Bot Apps should inject `DATABASE_URL`. Health checks are `GET /health` and `GET /api/health`.
+`npm start` runs the production server. It binds `PORT` (default `5180`) on every interface unless `HOST` is set (default `0.0.0.0`, which also accepts IPv6). When `DATABASE_URL` is set, DealDesk uses that Postgres database. When it is unset, DealDesk uses the embedded database in `data/pglite` (or `HUNT_PG_DIR`) and prints a warning in production, because an ephemeral disk will drop accounts. If that directory cannot be created, the process keeps serving with an in-memory database. Sample hunts work in either mode. Grok Bot Apps inject `DATABASE_URL` when `cursor-app.json` declares Postgres. Health checks are `GET /health` and `GET /api/health`.
 
 ## Environment
 
 | Name | Purpose |
 | --- | --- |
-| `DATABASE_URL` | Postgres connection string. When set, Hunt uses it. When unset, Hunt uses the embedded files. |
+| `DATABASE_URL` | Postgres connection string. When set, DealDesk uses it. When unset, DealDesk uses the embedded files. |
 | `DATABASE_SSL` | Set to `disable` for a database on a private network without TLS. |
 | `DATABASE_SSL_REJECT_UNAUTHORIZED` | Set to `0` only if the provider uses a certificate Node does not trust. |
 | `PUBLIC_BASE_URL` | Origin written into `listing.json` and share links. No trailing slash. |

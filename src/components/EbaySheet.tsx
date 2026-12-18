@@ -31,7 +31,7 @@ export function EbaySheet({ listing }: { listing: Listing }) {
   return (
     <div className="ebay">
       <p className="banner">{status}</p>
-      <p>Hunt drafts this for you. It does not post to eBay. Open eBay and paste the fields yourself.</p>
+      <p>DealDesk drafts this for you. It does not post to eBay. Open eBay and paste the fields yourself.</p>
       <label className="field">
         <span>Title · {draft.title.length} / 80</span>
         <input maxLength={80} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value.slice(0, 80) })} />

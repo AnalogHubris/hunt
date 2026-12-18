@@ -11,7 +11,7 @@ export function screenMessage(text: string, ask?: number, floor?: number): { scr
     const offer = Number(m[1]);
     const minimum = floor ?? Math.round(ask * 0.85);
     if (offer < minimum) {
-      return { screen: "lowball", reason: "Offer $" + offer.toLocaleString("en-US") + " is below your private minimum. You decide whether to answer. Hunt will not counter." };
+      return { screen: "lowball", reason: "Offer $" + offer.toLocaleString("en-US") + " is below your private minimum. You decide whether to answer. DealDesk will not counter." };
     }
     return { screen: "legit", reason: "Offer $" + offer.toLocaleString("en-US") + " is at or above your private minimum. It still needs your approval." };
   }

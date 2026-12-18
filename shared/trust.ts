@@ -42,7 +42,7 @@ export interface TrustConfig {
 
 /**
  * Check-digit-valid VIN used only to show how red flags render.
- * Every provider result for it is simulated. It is not a vehicle Hunt has researched.
+ * Every provider result for it is simulated. It is not a vehicle DealDesk has researched.
  */
 export const DEMO_FLAG_VIN = "1HUNT82680A004352";
 
@@ -107,7 +107,7 @@ export async function runTrustCheck(rawVin: string, ctx: TrustContext = {}, cfg:
     providers = [
       { id: "nicb", name: "NICB VINCheck (theft / total loss)", mode: "not-configured", status: "unknown", findings: ["NICB has no public API. Run VINCheck yourself at nicb.org/vincheck and keep the result with your notes."] },
       recalls,
-      { id: "title", name: "Title brands (NMVTIS)", mode: "not-configured", status: "unknown", findings: ["Hunt does not buy NMVTIS reports. Read the paper title for salvage, rebuilt, flood, and liens."] },
+      { id: "title", name: "Title brands (NMVTIS)", mode: "not-configured", status: "unknown", findings: ["DealDesk does not buy NMVTIS reports. Read the paper title for salvage, rebuilt, flood, and liens."] },
     ];
   } else {
     providers = [

@@ -33,9 +33,9 @@ export function renderPublicPage(listing: OpenListing, pageUrl: string, jsonUrl:
     }).join(" · ") + "</p>" : "") +
     "<h2>How this listing works</h2><ul>" + listing.agent.policy.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
     "<p class=\"note\">This page shows public fields only. The seller's private floor is not here. Machines can read <a href=\"" + esc(jsonUrl) + "\">listing.json</a> (open-listing/v1).</p>" +
-    "</div></article></main><footer><a href=\"/\">What is Hunt?</a> · <a href=\"/privacy\">Privacy</a> · <a href=\"/format\">The format</a></footer>";
+    "</div></article></main><footer><a href=\"/\">What is DealDesk?</a> · <a href=\"/privacy\">Privacy</a> · <a href=\"/format\">The format</a></footer>";
   return page({
-    title: listing.title + (price ? " · " + price : "") + " · Hunt",
+    title: listing.title + (price ? " · " + price : "") + " · DealDesk",
     description,
     url: pageUrl,
     image: photo && photo.url.startsWith("https://") ? photo.url : undefined,

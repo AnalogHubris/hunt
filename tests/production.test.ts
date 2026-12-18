@@ -6,13 +6,15 @@ import { afterAll, describe, expect, it } from "vitest";
 import { safeAppHref } from "../shared/safeUrl.js";
 import { isPrivateAddress, resolveStaticFile, createApp } from "../server/app.js";
 import { createMemoryDb, databaseMode, migrate, postgresSsl, redactSecrets } from "../server/db.js";
-import { listenConfig } from "../server/listen.js";
+import { listenConfig, listenTarget } from "../server/listen.js";
 import { call } from "./http.js";
 
 describe("production bind and database selection", () => {
   it("defaults to port 5180 on every interface", () => {
     expect(listenConfig({})).toEqual({ port: 5180, host: "0.0.0.0" });
     expect(listenConfig({ PORT: "8080", HOST: "127.0.0.1" })).toEqual({ port: 8080, host: "127.0.0.1" });
+    expect(listenTarget({ port: 5180, host: "0.0.0.0" })).toEqual({ port: 5180 });
+    expect(listenTarget({ port: 8080, host: "127.0.0.1" })).toEqual({ port: 8080, host: "127.0.0.1" });
     expect(() => listenConfig({ PORT: "nope" })).toThrow(/PORT/);
     expect(() => listenConfig({ HOST: "http://evil" })).toThrow(/HOST/);
   });
@@ -84,7 +86,7 @@ describe("hosted request hardening", () => {
     try {
       const health = await call("http://127.0.0.1:" + port, "/health");
       expect(health.status).toBe(503);
-      expect(health.json).toMatchObject({ ok: false, app: "hunt" });
+      expect(health.json).toMatchObject({ ok: false, app: "DealDesk" });
       const api = await call("http://127.0.0.1:" + port, "/api/health", { method: "HEAD" });
       expect(api.status).toBe(503);
     } finally {
@@ -98,7 +100,7 @@ describe("hosted request hardening", () => {
     const base = await boot(dir);
     const health = await call(base, "/health");
     expect(health.status).toBe(200);
-    expect(health.json).toMatchObject({ ok: true, app: "hunt", mode: { database: "embedded" } });
+    expect(health.json).toMatchObject({ ok: true, app: "DealDesk", mode: { database: "embedded" } });
     const home = await fetch(base + "/");
     expect(home.headers.get("x-content-type-options")).toBe("nosniff");
     expect(home.headers.get("x-frame-options")).toBeNull();

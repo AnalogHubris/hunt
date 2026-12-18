@@ -46,8 +46,8 @@ class HttpError extends Error {
 
 function sellChannels(sellOn: Array<"local" | "ebay">, at: string): Channel[] {
   return sellOn.map((item) => item === "ebay"
-    ? { platform: "eBay", status: "not posted", note: "Ready for eBay. Hunt has not posted this.", updatedAt: at }
-    : { platform: "Local classifieds", status: "not posted", note: "Your own desk. Hunt does not post this for you.", updatedAt: at });
+    ? { platform: "eBay", status: "not posted", note: "Ready for eBay. DealDesk has not posted this.", updatedAt: at }
+    : { platform: "Local classifieds", status: "not posted", note: "Your own desk. DealDesk does not post this for you.", updatedAt: at });
 }
 
 function restoredCard(raw: unknown, at: string): FeedCard | undefined {
@@ -61,7 +61,7 @@ function restoredCard(raw: unknown, at: string): FeedCard | undefined {
     price: typeof card.price === "number" && Number.isInteger(card.price) && card.price > 0 ? card.price : undefined,
     location: typeof card.location === "string" ? card.location.slice(0, 120) : undefined,
     source: typeof card.source === "string" && card.source.trim() ? card.source.trim().slice(0, 80) : "Restored",
-    sourceDetail: "Restored with your search. Hunt did not fetch this.",
+    sourceDetail: "Restored with your search. DealDesk did not fetch this.",
     summary: typeof card.summary === "string" && card.summary.trim() ? card.summary.trim().slice(0, 4000) : title,
     photos: [{ src: placeholderPhoto(title, 32, 1), alt: title + ", placeholder photo", placeholder: true }],
     flags: [], stage: "shortlist", decision: "new", label: "pasted", comms: [], deletedAt: null, postedAt: at,
@@ -358,8 +358,8 @@ export function createApp(opts: AppOptions) {
     }
     const status = up ? 200 : 503;
     const body = up
-      ? { ok: true, app: "hunt", version: "1.0.0", mode: { nhtsaLive: !!trustCfg.nhtsaLive, database: process.env.DATABASE_URL?.trim() ? "postgres" : "embedded" } }
-      : { ok: false, app: "hunt" };
+      ? { ok: true, app: "DealDesk", version: "1.0.0", mode: { nhtsaLive: !!trustCfg.nhtsaLive, database: process.env.DATABASE_URL?.trim() ? "postgres" : "embedded" } }
+      : { ok: false, app: "DealDesk" };
     if (method === "HEAD") {
       res.writeHead(status, { ...SECURITY, ...transportHeaders(req), "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "content-length": "0" });
       res.end();
@@ -482,7 +482,7 @@ export function createApp(opts: AppOptions) {
       const hunt: Hunt = {
         id: rid("hnt"), side: "buy", title: input.title, forWho: input.forWho, criteria: input.criteria,
         ceiling: input.ceiling, radius: input.radius, query: input.query, stage: "brainstorm", createdAt: at, updatedAt: at,
-        label: "owner", cards: [], approvals: [], timeline: [{ at, text: "Hunt opened." }],
+        label: "owner", cards: [], approvals: [], timeline: [{ at, text: "DealDesk opened." }],
       };
       await insertHunt(db, user.id, hunt);
       return json(req, res, 201, hunt);
@@ -675,7 +675,7 @@ export function createApp(opts: AppOptions) {
       if (!deal || deal.side !== "sell") throw new HttpError(404, "Not found");
       const card: FeedCard = {
         id: rid("crd"), kind: "lead", title: from + " via inquiry", source: "Inquiry",
-        sourceDetail: "Received on your published listing. Hunt did not contact this person.",
+        sourceDetail: "Received on your published listing. DealDesk did not contact this person.",
         summary: text, photos: [], location: undefined,
         flags: screen.screen === "scam" ? ["Scam pattern"] : screen.screen === "lowball" ? ["Below your private minimum"] : [],
         stage: "screened", decision: screen.screen === "scam" ? "pass" : "new", label: "inquiry",
@@ -760,7 +760,7 @@ export function createApp(opts: AppOptions) {
       location: input.location,
       source: input.source,
       sourceUrl: input.sourceUrl,
-      sourceDetail: "You pasted this into Hunt. Hunt did not fetch the page.",
+      sourceDetail: "You pasted this into DealDesk. DealDesk did not fetch the page.",
       summary: input.summary,
       photos: input.photos.length ? input.photos : [{ src: placeholderPhoto(input.title, 28, 1), alt: input.title + ", placeholder photo", placeholder: true }],
       vehicle: input.vehicle,
@@ -868,7 +868,7 @@ export function createApp(opts: AppOptions) {
       id: rid("crd"), kind: "candidate", title, price,
       location: typeof card.location === "string" ? card.location.slice(0, 120) : undefined,
       source: typeof card.source === "string" && card.source.trim() ? card.source.trim().slice(0, 80) : "Imported",
-      sourceDetail: "Imported from your export. Hunt did not fetch this.",
+      sourceDetail: "Imported from your export. DealDesk did not fetch this.",
       summary: typeof card.summary === "string" && card.summary.trim() ? card.summary.trim().slice(0, 4000) : title,
       photos: [{ src: placeholderPhoto(title, 40, 1), alt: title + ", placeholder photo", placeholder: true }],
       flags: [], stage: "shortlist", decision: "new", label: "pasted", comms: [], deletedAt: null, postedAt: at,

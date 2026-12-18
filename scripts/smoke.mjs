@@ -88,7 +88,7 @@ try {
   assert(rootHealth.status === 200 && rootHealth.json?.ok === true, "/health failed");
   const headers = await fetch(base + "/");
   const headerText = await headers.text();
-  assert(headers.status === 200 && headerText.includes("Hunt"), "home page missing");
+  assert(headers.status === 200 && headerText.includes("DealDesk"), "home page missing");
   assert(headers.headers.get("x-content-type-options") === "nosniff", "nosniff missing");
   assert(headers.headers.get("x-frame-options") == null, "X-Frame-Options DENY blanks the preview iframe");
   const csp = headers.headers.get("content-security-policy") ?? "";

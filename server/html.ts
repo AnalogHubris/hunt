@@ -58,7 +58,7 @@ export function page(opts: { title: string; description: string; url?: string; i
     (opts.url ? "<link rel=\"canonical\" href=\"" + esc(opts.url) + "\"><meta property=\"og:url\" content=\"" + esc(opts.url) + "\">" : "") +
     "<meta property=\"og:title\" content=\"" + esc(opts.title) + "\">" +
     "<meta property=\"og:description\" content=\"" + esc(opts.description) + "\">" +
-    "<meta property=\"og:type\" content=\"" + esc(opts.ogType ?? "website") + "\"><meta property=\"og:site_name\" content=\"Hunt\">" +
+    "<meta property=\"og:type\" content=\"" + esc(opts.ogType ?? "website") + "\"><meta property=\"og:site_name\" content=\"DealDesk\">" +
     (opts.extraHead ?? "") +
     (image ? "<meta property=\"og:image\" content=\"" + esc(image) + "\">" : "") +
     "<meta name=\"twitter:card\" content=\"" + (image ? "summary_large_image" : "summary") + "\">" +
@@ -71,5 +71,5 @@ export function page(opts: { title: string; description: string; url?: string; i
 export function brandLink(): string {
   return "<a class=\"brand\" href=\"/\">" +
     "<svg width=\"26\" height=\"26\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M16 2.5 29.5 16 16 29.5 2.5 16Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M16 7.5v4.2M16 20.3V24.5M7.5 16h4.2M20.3 16H24.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"16\" cy=\"16\" r=\"2.2\" fill=\"currentColor\"/></svg>" +
-    "Hunt</a>";
+    "DealDesk</a>";
 }

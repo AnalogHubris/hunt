@@ -48,7 +48,7 @@ export function buildEbayDraft(listing: Pick<Listing, "title" | "ask" | "conditi
     listing.description.trim(),
     listing.highlights.length ? "\nHighlights:\n" + listing.highlights.map((item) => "• " + item).join("\n") : "",
     listing.includes.length ? "\nIncludes:\n" + listing.includes.map((item) => "• " + item).join("\n") : "",
-    "\nPickup or shipping is chosen in the eBay sell form. Hunt has not posted this listing.",
+    "\nPickup or shipping is chosen in the eBay sell form. DealDesk has not posted this listing.",
   ];
   return {
     title: ebayTitle(listing.title),
